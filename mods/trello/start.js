@@ -73,7 +73,7 @@ export async function start(card, repo, raw = null) {
   repo ??= await pickRepo(card.board);
   if (!repo) return null;
   const config = await settings();
-  const r = await brief(card.id, { repo, who: card.board, c: raw,
+  const r = await brief(card.id, { repo, who: card.board, c: raw, deploy: config.deploy === true,
     dir: `${expand(config.attachments)}/${card.board.replace(/[\\/:]+/g, "-")} #${card.number}` });
   if (r.empty) throw new Error("This card is empty. Give it a title that says what to do, then try again.");
   const name = tabName(card), space = spaceFor(repo);

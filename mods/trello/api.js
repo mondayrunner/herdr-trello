@@ -7,6 +7,7 @@ export const DEFAULTS = {
   folders: ["~/Sites/clients"],           // where a board's repo is guessed from its name
   attachments: "~/Downloads/trello",      // a card's uploads go to "<board> #<number>" in here
   agent: ["claude"],                      // what a card's tab runs: the agent and its arguments
+  deploy: false,                          // true: the agent also puts its work live, without asking
   repos: {},                              // board name → folder, for boards the guess gets wrong
   current: ["Doing"],                     // the list(s) of open requests; a board with one is a client board
   done: ["Done", "Approved", "Archive"],  // finished lists, shown dimmed

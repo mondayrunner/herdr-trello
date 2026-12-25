@@ -46,6 +46,7 @@ touch -h ~/.config/herdr-app/mods/trello
   "folders": ["~/Sites/clients", "~/Sites/products"],
   "attachments": "~/Downloads/trello",
   "agent": ["claude"],
+  "deploy": false,
   "repos": { "Acme Studio": "~/Sites/clients/acme-studio" },
   "current": ["Doing"],
   "done": ["Done", "Approved", "Archive"]
@@ -57,6 +58,7 @@ touch -h ~/.config/herdr-app/mods/trello
 - `repos`: board name → folder, for boards the guess gets wrong. A folder picked in the panel is kept by Herdr itself and wins over this.
 - `attachments`: where a card's uploads go, in a folder `<board> #<number>`.
 - `agent`: what a card's tab runs, with its arguments. Default `["claude"]`; `["codex"]` starts Codex. The buttons and notices use its name.
+- `deploy`: what the agent does when the work is done. Default `false`: it works on a branch, reports on the card and waits for your go before it merges, pushes to the main branch or deploys. With `true` the brief tells it to put the work live by itself. Anyone who can write on the board writes the brief, so only turn this on for boards you trust.
 - `current`: the list name(s) of open requests, matched as whole names (an emoji in front doesn't count). A board with one is a client board; the first name labels the first tab.
 - `done`: list names whose cards show dimmed, matched the same way ("Undone" is not "Done").
 
@@ -65,3 +67,7 @@ How the agent reports back is `REPORT` at the top of `mods/trello/brief.js`.
 ## What it runs and stores
 
 The mod calls `api.trello.com`: reading, and writing only when you press a button in the card view (comment, tick a checklist item, move the card), `curl` for a card's uploads (the OAuth header goes through a file that is deleted right after, so the token never shows in a process list) and `open` for Trello links. It reads the env file and the folder lists, writes uploads to the `attachments` folder, and everything else only under `~/.config/herdr-app/data/trello/`: icons, one cache file per board, `meta.json` and `settings.json`. The agent it starts uses its own Trello tools for its comment.
+
+## License
+
+MIT
